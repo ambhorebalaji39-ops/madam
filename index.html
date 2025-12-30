@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Story Book 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Montserrat',sans-serif;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #ffe6f0, #fff0f5);
+  height:100vh;
+  width:100vw;
+  position:relative;
+}
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.8);
+  width:85%;
+  max-width:550px;
+  min-height:400px;
+  padding:30px;
+  background:linear-gradient(145deg,#fff0f5,#ffe6f0);
+  border-radius:25px;
+  box-shadow:0 25px 60px rgba(255,0,100,0.35);
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.8s ease, transform 0.8s ease;
+}
+.card.active{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+  pointer-events:auto;
+}
+h1{font-family:'Great Vibes',cursive;font-size:3rem;color:#c2185b;margin-bottom:20px;text-shadow:1px 1px 3px #ff99cc;}
+h2{font-family:'Great Vibes',cursive;font-size:2.5rem;color:#d81b60;margin-bottom:18px;text-shadow:1px 1px 3px #ff80ab;}
+p{font-size:1.2rem;margin:10px 0;color:#b30059;line-height:1.6;}
+.poetry{
+  color:#1E90FF; /* blue */
+  font-family:'Great Vibes',cursive;
+  font-size:1.4rem;
+  display:inline-block;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:.15em solid #1E90FF; /* border matches blue */
+  margin-top:15px;
+}
+.panda{
+  width:120px;
+  margin:25px auto;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.panda:hover{transform:scale(1.1) rotate(5deg);}
+input{
+  width:80%;
+  padding:14px;
+  border-radius:15px;
+  border:2px solid #f48fb1;
+  font-size:1.1rem;
+  margin-top:12px;
+  text-align:center;
+}
+.error{
+  color:red;
+  font-weight:700;
+  margin-top:12px;
+}
+.heart,.confetti,.blast,.star{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear forwards;
+  pointer-events:none;
+}
+.confetti{font-size:18px;}
+.star{color:#ffeb3b;font-size:20px;}
+@keyframes float{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-900px) rotate(360deg);opacity:0;}}
+@keyframes blastAnim{
+  0%{transform:scale(0);opacity:1;}
+  50%{transform:scale(1.8);opacity:0.8;}
+  100%{transform:scale(0);opacity:0;}
+}
+.blast{
+  color:gold;
+  font-size:40px;
+  position:absolute;
+  pointer-events:none;
+  animation:blastAnim 1s ease-out forwards;
+}
+.whatsapp-btn{
+  margin-top:20px;
+  padding:12px 20px;
+  background:#25D366;
+  color:#fff;
+  font-weight:700;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  font-size:1rem;
+  transition:0.3s;
+}
+.whatsapp-btn:hover{
+  transform:scale(1.05);
+}
+@media screen and (max-width:768px){
+  h1{font-size:2.4rem;}
+  h2{font-size:2rem;}
+  p,.poetry{font-size:1rem;}
+  input{width:90%;}
+  .panda{width:100px;}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="card active">
+  <h1>🎉 Happy New Year, Madam Ji! 🎊</h1>
+  <p class="poetry">The year changed, but my love for you grew stronger!</p>
+  <p class="emoji-row">💞💓💖💘💝💌💗💞</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 2: PUZZLE -->
+<div class="card">
+  <h2>First Meeting Puzzle 🧩</h2>
+  <p>Enter the date we first met (DD-MM-YYYY)</p>
+  <input id="dateInput" placeholder="DD-MM-YYYY">
+  <div class="error" id="error"></div>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="checkDate()">
+</div>
+
+<!-- PAGE 3 -->
+<div class="card">
+  <h2>Our Story 💫</h2>
+  <p>It all started with a smile and a magical moment 💌</p>
+  <p class="poetry">Two souls met by fate, dancing in the rhythm of destiny.</p>
+  <p class="emoji-row">💑💓💞💖💘💗💝💞</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 4 -->
+<div class="card">
+  <h2>Why You Are Special 💖</h2>
+  <ul>
+    <li>❤️ You make my heart skip a beat</li>
+    <li>⭐ You light up my darkest days</li>
+    <li>💫 Our love feels infinite</li>
+    <li>💌 You inspire me to grow every day</li>
+    <li>🌹 Your smile brightens my world</li>
+  </ul>
+  <p class="poetry">In your eyes, I see a thousand dreams, and in your heart, I find my home.</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 5 -->
+<div class="card">
+  <h2>My Promises 💕</h2>
+  <p>I promise to love you more, laugh with you longer, and support your dreams forever ❤️💫</p>
+  <p class="poetry">Hand in hand, we will walk through every tomorrow.</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 6 -->
+<div class="card">
+  <h2>Growth Together 🌟</h2>
+  <p>We will achieve our dreams together, support each other's goals, and grow stronger as a team 💼❤️</p>
+  <p class="poetry">Together we rise, together we shine.</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 7 -->
+<div class="card">
+  <h2>Our Memories 💫</h2>
+  <p>Every moment with you is precious ❤️💌💖</p>
+  <p class="poetry">Every laugh, every tear, every memory whispers your name.</p>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 8: Instagram Reel -->
+<div class="card">
+  <h2>Forever 💘</h2>
+  <p>I choose you, today and always ❤️💌💫</p>
+  <p class="poetry">Forever is not enough to love you, but it’s where I’ll start.</p>
+  <iframe width="100%" height="250" src="https://www.instagram.com/reel/DSvWD0hkzgh/embed" frameborder="0" allowfullscreen></iframe>
+  <img class="panda" src="https://t4.ftcdn.net/jpg/05/68/80/09/360_F_568800900_HWGOY95XSIlxBQC6nKtfX7o8V0YzBi5J.jpg" onclick="nextCard()">
+</div>
+
+<!-- PAGE 9: Happy New Year Wishes + WhatsApp -->
+<div class="card">
+  <h1>🎉 Happy New Year, Madam Ji! 🎉</h1>
+  <p class="poetry">Wishing you a year full of joy, laughter, love, and endless smiles! 😄💖</p>
+  <p class="emoji-row">💞💓💖💘💝💌💗💞🎆🎇</p>
+  <button class="whatsapp-btn" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+</div>
+
+<script>
+let cards = document.querySelectorAll('.card');
+let index = 0;
+
+function nextCard(){
+  if(index<cards.length-1){
+    cards[index].classList.remove('active');
+    index++;
+    cards[index].classList.add('active');
+    newYearBlast();
+    playFlipSound();
+    typeAllPoetry();
+  }
+}
+
+function checkDate(){
+  let val=document.getElementById('dateInput').value.trim();
+  let error=document.getElementById('error');
+  if(val==="19-09-2025"){
+    error.textContent="";
+    nextCard();
+  }else{
+    error.textContent="Madam Ji wrong input 😅";
+  }
+}
+
+// --- Typing effect for all poetry lines ---
+function typeAllPoetry(){
+  let activeCard = cards[index];
+  let poems = activeCard.querySelectorAll('.poetry');
+  poems.forEach(poem=>{
+    let fullText = poem.textContent;
+    poem.textContent = '';
+    poem.style.borderRight = ".15em solid #1E90FF";
+    let i = 0;
+    let interval = setInterval(()=>{
+      poem.textContent += fullText.charAt(i);
+      i++;
+      if(i >= fullText.length) {
+        clearInterval(interval);
+        poem.style.borderRight = "none";
+      }
+    },50);
+  });
+}
+
+// Initial call for first card
+typeAllPoetry();
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart"; h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"%"; h.style.bottom="0px";
+  document.body.appendChild(h); setTimeout(()=>h.remove(),6000);
+
+  let c=document.createElement("div");
+  c.className="confetti"; c.innerHTML="🎉";
+  c.style.left=Math.random()*100+"%"; c.style.bottom="0px";
+  document.body.appendChild(c); setTimeout(()=>c.remove(),6000);
+
+  let s=document.createElement("div");
+  s.className="star"; s.innerHTML="⭐";
+  s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"px";
+  document.body.appendChild(s); setTimeout(()=>s.remove(),6000);
+},800);
+
+function newYearBlast(){
+  for(let i=0;i<15;i++){
+    let b=document.createElement("div");
+    b.className="blast"; b.innerHTML="🎆";
+    b.style.left=Math.random()*100+"%"; b.style.top=Math.random()*50+"%";
+    document.body.appendChild(b); setTimeout(()=>b.remove(),1000);
+  }
+}
+
+function playFlipSound(){
+  let audio=new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+  audio.play();
+}
+
+function shareWhatsApp(){
+  let text = "This is only for Madam Ji 😄💖💌";
+  let url = "https://api.whatsapp.com/send?text="+encodeURIComponent(text);
+  window.open(url,'_blank');
+}
+</script>
+</body>
+</html>
